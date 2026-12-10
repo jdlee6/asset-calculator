@@ -2,10 +2,9 @@
 
 A Vue 3 calculator that shows how to split an investment between BTC and ETH using live Coinbase exchange rates.
 
-<p>
-  <img src="docs/desktop.png" width="600" alt="Desktop view">
-  <img src="docs/mobile.png" width="200" alt="Mobile view">
-</p>
+![Desktop](docs/desktop.png)
+
+![Mobile](docs/mobile.png)
 
 ## Setup
 
