@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
 import { formatRelativeTime } from '../helpers/format'
+import { formatFiat } from '../helpers/format'
+import type { Currency } from '../constants'
+import type { Rates } from '../helpers/allocate'
 
 defineProps<{
   isPending: boolean
@@ -7,11 +11,24 @@ defineProps<{
   isError: boolean
   errorMessage?: string
   updatedAt?: Date
+  rates?: { BTC: number; ETH: number }
+  currency: Currency
 }>()
 
 defineEmits<{
   retry: []
 }>()
+
+// Refresh time display every 30s
+const now = ref(Date.now())
+let interval: number
+
+onMounted(() => {
+  interval = setInterval(() => {
+    now.value = Date.now()
+  }, 30000)
+})
+onUnmounted(() => clearInterval(interval))
 </script>
 
 <template>
@@ -22,7 +39,11 @@ defineEmits<{
       <button type="button" @click="$emit('retry')">Retry</button>
     </template>
     <template v-else>
-      Updated {{ updatedAt ? formatRelativeTime(updatedAt) : 'just now' }}
+      <template v-if="rates">
+        1 BTC = {{ formatFiat(1 / rates.BTC, currency) }} · 1 ETH =
+        {{ formatFiat(1 / rates.ETH, currency) }} ·
+      </template>
+      Updated {{ updatedAt ? formatRelativeTime(updatedAt, now) : 'just now' }}
     </template>
   </p>
 </template>

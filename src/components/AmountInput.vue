@@ -11,11 +11,11 @@ const result = computed<ParseResult>(() => parseAmount(amount.value))
 const errorMessage = computed(() => {
   if (result.value.ok) return ''
   const messages = {
-    empty: 'Enter an amount.',
-    nan: 'Use numbers only.',
-    nonPositive: 'Enter an amount greater than 0.',
-    tooLarge: 'Enter an amount up to 1,000,000,000.',
-    tooManyDecimals: 'Use up to 2 decimal places.',
+    empty: 'Enter an amount',
+    nan: 'Use numbers only',
+    nonPositive: 'Enter an amount greater than 0',
+    tooLarge: 'Enter an amount up to 1,000,000,000',
+    tooManyDecimals: 'Use up to 2 decimal places',
   }
   return messages[result.value.error]
 })
@@ -46,7 +46,7 @@ const currencySymbol: Record<Currency, string> = { USD: '$', EUR: 'â‚¬', GBP: 'Â
       </div>
     </div>
     <p id="amount-help" class="help" :class="{ error: !result.ok }">
-      {{ errorMessage || `Your holdings in ${currency}. Saved on this device.` }}
+      {{ errorMessage || `Your holdings in ${currency}` }}
     </p>
   </div>
 </template>
@@ -86,6 +86,11 @@ const currencySymbol: Record<Currency, string> = { USD: '$', EUR: 'â‚¬', GBP: 'Â
   color: #16181d;
   font-size: 16px;
   font-weight: 500;
+}
+
+.currency-select:focus-visible {
+  outline: 3px solid #8b92e8;
+  outline-offset: 2px;
 }
 
 .input-wrapper {

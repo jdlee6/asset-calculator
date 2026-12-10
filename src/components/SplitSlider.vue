@@ -11,7 +11,6 @@ const label = computed(() => `${split.value}% BTC, ${100 - split.value}% ETH`)
   <div class="split-slider">
     <div class="header">
       <label for="split" class="label">Split</label>
-      <span class="value">{{ label }}</span>
     </div>
     <input
       id="split"
@@ -64,6 +63,7 @@ const label = computed(() => `${split.value}% BTC, ${100 - split.value}% ETH`)
   height: 44px;
   margin: 0;
   accent-color: #16181d;
+  cursor: pointer;
 }
 
 .slider:focus-visible {

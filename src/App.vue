@@ -7,7 +7,7 @@ import AssetOverview from './components/AssetOverview.vue'
     <div class="container">
       <header class="header">
         <h1>Asset allocation calculator</h1>
-        <p>How much BTC and ETH to buy for the amount you want to hold.</p>
+        <p>Enter an amount and choose your BTC/ETH split</p>
       </header>
       <AssetOverview />
     </div>

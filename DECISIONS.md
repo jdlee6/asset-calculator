@@ -37,3 +37,5 @@
 ```
 
 Amount is saved as typed, even when empty or invalid, so a refresh restores exactly what the user left.
+
+Rates refresh on currency change and when the tab regains focus; no polling. A planning tool doesn't need second-by-second prices, and the "Updated Xm ago" label makes the age visible. With more time: refetchInterval for an always-live view.

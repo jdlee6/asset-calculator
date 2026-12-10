@@ -59,7 +59,7 @@ watch([amount, currency, split], () => {
 
       <div class="results" aria-live="polite">
         <AllocationResult
-          label="Your BTC"
+          label="BTC to buy"
           :crypto-amount="allocation ? formatCrypto(allocation.btc) : '—'"
           :fiat-value="
             isValid ? `${formatFiat(btcFiatValue, currency)} of BTC` : 'Enter a valid amount'
@@ -67,7 +67,7 @@ watch([amount, currency, split], () => {
           variant="btc"
         />
         <AllocationResult
-          label="Your ETH"
+          label="ETH to buy"
           :crypto-amount="allocation ? formatCrypto(allocation.eth) : '—'"
           :fiat-value="
             isValid ? `${formatFiat(ethFiatValue, currency)} of ETH` : 'Enter a valid amount'
@@ -82,6 +82,8 @@ watch([amount, currency, split], () => {
       :is-error="isError"
       :error-message="error?.message"
       :updated-at="dataUpdatedAt ? new Date(dataUpdatedAt) : undefined"
+      :rates="rates"
+      :currency="currency"
       @retry="refetch"
     />
   </div>
