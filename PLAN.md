@@ -62,7 +62,7 @@ parseAmount(), allocate(), saved-state validation, fetchRates parsing (mocked fe
 1. scaffold [x]
 2. constants + helpers + tests [x]
 3. api + useExchangeRates [x]
-4. UI with all states
-5. persistence
+4. UI with all states [x]
+5. persistence [x]
 6. a11y pass
 7. README + DECISIONS

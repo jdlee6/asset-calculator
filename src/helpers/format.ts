@@ -16,7 +16,7 @@ export const formatCrypto = (value: number): string => {
   return value.toFixed(8)
 }
 
-export function formatRelativeTime(date: Date): string {
+export const formatRelativeTime = (date: Date): string => {
   const seconds = Math.floor((Date.now() - date.getTime()) / 1000)
 
   if (seconds < 60) return 'just now'

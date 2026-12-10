@@ -1,18 +1,20 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { DEFAULTS, type Currency } from '../constants'
-import { useExchangeRates } from '../composables/useExchangeRates'
+import { ref, computed, watch } from 'vue'
+import { type Currency } from '../constants'
+import { loadState, saveState } from '../helpers/storage'
 import { parseAmount } from '../helpers/parseAmount'
 import { allocate } from '../helpers/allocate'
 import { formatFiat, formatCrypto } from '../helpers/format'
+import { useExchangeRates } from '../composables/useExchangeRates'
 import AmountInput from './AmountInput.vue'
 import SplitSlider from './SplitSlider.vue'
 import AllocationResult from './AllocationResult.vue'
 import RatesStatus from './RatesStatus.vue'
 
-const amount = ref(DEFAULTS.amount)
-const currency = ref<Currency>(DEFAULTS.currency)
-const split = ref(DEFAULTS.split)
+const initial = loadState()
+const amount = ref(initial.amount)
+const currency = ref<Currency>(initial.currency)
+const split = ref(initial.split)
 
 const {
   data: rates,
@@ -40,6 +42,10 @@ const btcFiatValue = computed(() => {
 const ethFiatValue = computed(() => {
   if (!parsed.value.ok) return 0
   return parsed.value.value * ((100 - split.value) / 100)
+})
+
+watch([amount, currency, split], () => {
+  saveState(amount.value, currency.value, split.value)
 })
 </script>
 

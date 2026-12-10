@@ -35,3 +35,5 @@
 - vue-query retry count (default 3 delays the error state)
 - Keep `refetchOnWindowFocus` on?
 ```
+
+Amount is saved as typed, even when empty or invalid, so a refresh restores exactly what the user left.

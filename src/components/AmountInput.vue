@@ -10,7 +10,7 @@ const result = computed<ParseResult>(() => parseAmount(amount.value))
 
 const errorMessage = computed(() => {
   if (result.value.ok) return ''
-  const messages: Record<string, string> = {
+  const messages = {
     empty: 'Enter an amount.',
     nan: 'Use numbers only.',
     nonPositive: 'Enter an amount greater than 0.',
