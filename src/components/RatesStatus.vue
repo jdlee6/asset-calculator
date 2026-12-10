@@ -3,7 +3,6 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { formatRelativeTime } from '../helpers/format'
 import { formatFiat } from '../helpers/format'
 import type { Currency } from '../constants'
-import type { Rates } from '../helpers/allocate'
 
 defineProps<{
   isPending: boolean

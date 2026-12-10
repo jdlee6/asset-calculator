@@ -1,54 +1,83 @@
-# asset-calculator
+# Asset Allocation Calculator
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 calculator that shows how to split an investment between BTC and ETH using live Coinbase exchange rates.
 
-## Recommended IDE Setup
+<p>
+  <img src="docs/desktop.png" width="600" alt="Desktop view">
+  <img src="docs/mobile.png" width="200" alt="Mobile view">
+</p>
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Setup
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Open [http://localhost:5173](http://localhost:5173)
 
-```sh
-npm run build
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run test:unit` | Run unit tests |
+| `npm run type-check` | TypeScript check |
+| `npm run lint` | Lint + fix |
+
+## Architecture
+
+```
+src/
+├── components/
+│   ├── AssetOverview.vue    # Container: state, rates, computed allocations
+│   ├── AmountInput.vue      # Amount field + currency select
+│   ├── SplitSlider.vue      # BTC/ETH split slider
+│   ├── AllocationResult.vue # Result card (reused for BTC/ETH)
+│   └── RatesStatus.vue      # Loading/error/updated status
+├── composables/
+│   └── useExchangeRates.ts  # vue-query wrapper for Coinbase API
+├── helpers/
+│   ├── parseAmount.ts       # Input validation with error codes
+│   ├── allocate.ts          # BTC/ETH allocation math
+│   ├── format.ts            # Fiat/crypto formatting
+│   └── storage.ts           # localStorage persistence
+├── api/
+│   └── exchangeRates.ts     # Coinbase API fetch
+└── constants.ts             # Currencies, defaults, limits
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+## Key Decisions
 
-```sh
+- **vue-query** for data fetching — caching, dedup, race handling out of the box
+- **Props down, events up** — children hold no state; `AssetOverview` owns everything
+- **Result type for validation** — `parseAmount` returns error codes, not just `null`, so UI can show specific messages
+- **localStorage persistence** — user input saved on change, validated on load with fallback to defaults
+- **No submit button** — results update live as you type or drag
+
+See [DECISIONS.md](DECISIONS.md) for full rationale.
+
+## Testing
+
+Unit tests cover the pure helpers:
+
+```bash
 npm run test:unit
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+- `parseAmount` — validation cases (empty, NaN, negative, too large, decimals)
+- `allocate` — split math including edge cases (0%, 100%)
+- `format` — fiat and crypto formatting
 
-```sh
-npm run lint
-```
+## Accessibility
+
+- Labels on all form controls
+- `aria-live="polite"` on results for screen reader announcements
+- `aria-invalid` + `aria-describedby` for validation errors
+- Visible focus rings (`:focus-visible`)
+- `aria-valuetext` on slider for meaningful announcements
+
+## Browser Support
+
+Modern browsers (ES2020+). Tested in Chrome and Safari.

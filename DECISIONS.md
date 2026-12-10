@@ -30,10 +30,11 @@
 
 - Expected by the hiring manager. Used Claude Code as a pair programmer for Vue 3 idioms; architecture and trade-offs are mine.
 
-## To decide while building
+## Decided while building
 
-- vue-query retry count (default 3 delays the error state)
-- Keep `refetchOnWindowFocus` on?
+- **vue-query retry: 1** — default 3 delays error state ~6s
+- **refetchOnWindowFocus: on** (default) — rates refresh when tab regains focus
+- **Persistence via plain storage helper** (`helpers/storage.ts`) called from a `watch` in `AssetOverview`. Simpler than a composable; no Vue in the helper.
 ```
 
 Amount is saved as typed, even when empty or invalid, so a refresh restores exactly what the user left.
