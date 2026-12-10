@@ -59,8 +59,8 @@ parseAmount(), allocate(), saved-state validation, fetchRates parsing (mocked fe
 
 ## Build order (= commit history)
 
-1. scaffold
-2. constants + helpers + tests
+1. scaffold [x]
+2. constants + helpers + tests [x]
 3. api + useExchangeRates
 4. UI with all states
 5. persistence
