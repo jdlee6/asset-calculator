@@ -1,27 +1,55 @@
 <script setup lang="ts">
-// import HelloWorld from './components/HelloWorld.vue'
-// import TheWelcome from './components/TheWelcome.vue'
-import { ref } from 'vue'
-// ref = useState
-// can change without setter like amount.value = '2000'
-const amount = ref('1000')
+import AssetOverview from './components/AssetOverview.vue'
 </script>
 
 <template>
-  <h1>Asset allocation calculator</h1>
-  <!-- v-model == 2way bind ie: setAmount(...) -->
-  <input v-model="amount" />
-  <!-- dont reference amount.value in template -->
-  <p>{{ amount }}</p>
+  <main class="page">
+    <div class="container">
+      <header class="header">
+        <h1>Asset allocation calculator</h1>
+        <p>How much BTC and ETH to buy for the amount you want to hold.</p>
+      </header>
+      <AssetOverview />
+    </div>
+  </main>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+.page {
+  font-family: Inter, system-ui, sans-serif;
+  color: #16181d;
+  padding: 56px 24px;
+  background: #f6f6f3;
+  min-height: 100vh;
+  box-sizing: border-box;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #52565e;
 }
 </style>

@@ -1,0 +1,116 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { DEFAULTS, type Currency } from '../constants'
+import { useExchangeRates } from '../composables/useExchangeRates'
+import { parseAmount } from '../helpers/parseAmount'
+import { allocate } from '../helpers/allocate'
+import { formatFiat, formatCrypto } from '../helpers/format'
+import AmountInput from './AmountInput.vue'
+import SplitSlider from './SplitSlider.vue'
+import AllocationResult from './AllocationResult.vue'
+import RatesStatus from './RatesStatus.vue'
+
+const amount = ref(DEFAULTS.amount)
+const currency = ref<Currency>(DEFAULTS.currency)
+const split = ref(DEFAULTS.split)
+
+const {
+  data: rates,
+  isPending,
+  isFetching,
+  isError,
+  error,
+  dataUpdatedAt,
+  refetch,
+} = useExchangeRates(currency)
+
+const parsed = computed(() => parseAmount(amount.value))
+const isValid = computed(() => parsed.value.ok)
+
+const allocation = computed(() => {
+  if (!parsed.value.ok || !rates.value) return null
+  return allocate(parsed.value.value, split.value, rates.value)
+})
+
+const btcFiatValue = computed(() => {
+  if (!parsed.value.ok) return 0
+  return parsed.value.value * (split.value / 100)
+})
+
+const ethFiatValue = computed(() => {
+  if (!parsed.value.ok) return 0
+  return parsed.value.value * ((100 - split.value) / 100)
+})
+</script>
+
+<template>
+  <div class="asset-overview-wrapper">
+    <section class="asset-overview">
+      <div class="inputs">
+        <AmountInput v-model:amount="amount" v-model:currency="currency" />
+        <SplitSlider v-model="split" :disabled="!isValid" />
+      </div>
+
+      <div class="results" aria-live="polite">
+        <AllocationResult
+          label="Your BTC"
+          :crypto-amount="allocation ? formatCrypto(allocation.btc) : '—'"
+          :fiat-value="
+            isValid ? `${formatFiat(btcFiatValue, currency)} of BTC` : 'Enter a valid amount'
+          "
+          variant="btc"
+        />
+        <AllocationResult
+          label="Your ETH"
+          :crypto-amount="allocation ? formatCrypto(allocation.eth) : '—'"
+          :fiat-value="
+            isValid ? `${formatFiat(ethFiatValue, currency)} of ETH` : 'Enter a valid amount'
+          "
+          variant="eth"
+        />
+      </div>
+    </section>
+    <RatesStatus
+      :is-pending="isPending"
+      :is-fetching="isFetching"
+      :is-error="isError"
+      :error-message="error?.message"
+      :updated-at="dataUpdatedAt ? new Date(dataUpdatedAt) : undefined"
+      @retry="refetch"
+    />
+  </div>
+</template>
+
+<style scoped>
+.asset-overview-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.asset-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  background: #ffffff;
+  border: 1px solid #e3e3de;
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.inputs {
+  flex: 1 1 360px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.results {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+</style>
