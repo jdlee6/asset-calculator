@@ -2,6 +2,8 @@
 
 A Vue 3 calculator that shows how to split an investment between BTC and ETH using live Coinbase exchange rates.
 
+**[Live Demo](https://asset-calculator.netlify.app/)**
+
 ![Desktop](docs/desktop.png)
 
 ![Mobile](docs/mobile.png)

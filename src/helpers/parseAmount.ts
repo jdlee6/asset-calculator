@@ -8,7 +8,7 @@ export const parseAmount = (input: string): ParseResult => {
   const trimmed = input.trim()
   if (trimmed === '') return { ok: false, error: 'empty' }
 
-  const stripped = trimmed.replaceAll(',', '')
+  const stripped = trimmed.replace(/,/g, '')
   const value = Number(stripped)
 
   if (Number.isNaN(value)) return { ok: false, error: 'nan' }
