@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 designs
+NOTES.md
 .DS_Store
 dist
 dist-ssr
