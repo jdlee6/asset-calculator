@@ -4,14 +4,21 @@ defineProps<{
   cryptoAmount: string
   fiatValue: string
   variant: 'btc' | 'eth'
+  loading?: boolean
 }>()
 </script>
 
 <template>
   <div class="allocation-result" :class="variant">
     <span class="label">{{ label }}</span>
-    <output class="crypto">{{ cryptoAmount }}</output>
-    <span class="fiat">{{ fiatValue }}</span>
+    <template v-if="loading">
+      <div class="skeleton crypto-skeleton"></div>
+      <div class="skeleton fiat-skeleton"></div>
+    </template>
+    <template v-else>
+      <output class="crypto">{{ cryptoAmount }}</output>
+      <span class="fiat">{{ fiatValue }}</span>
+    </template>
   </div>
 </template>
 
@@ -54,5 +61,41 @@ defineProps<{
 .fiat {
   font-size: 14px;
   color: #52565e;
+}
+
+.skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.allocation-result.btc .skeleton {
+  background: linear-gradient(90deg, #f0e2d2 25%, #fbf3ea 50%, #f0e2d2 75%);
+  background-size: 200% 100%;
+}
+
+.allocation-result.eth .skeleton {
+  background: linear-gradient(90deg, #e0def6 25%, #efeefb 50%, #e0def6 75%);
+  background-size: 200% 100%;
+}
+
+.crypto-skeleton {
+  height: 34px;
+  width: 65%;
+}
+
+.fiat-skeleton {
+  height: 20px;
+  width: 40%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 </style>

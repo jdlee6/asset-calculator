@@ -19,10 +19,18 @@
 
 - **No component library** — Native elements are accessible by default; five controls don't justify the weight.
 - **BTC/ETH are read-only `<output>` results** — with fiat value alongside.
-- **Spinner only when there are no rates yet** — On refresh, existing rates stay visible with "last updated."
+- **Skeleton + "Loading rates…" only when there are no rates yet** — Inputs stay usable while loading; disabling removes controls from tab order and gives no explanation. On refresh, existing rates stay visible with "last updated."
 - **Validation** — empty, non-numeric, negative, zero, above max, or more than 2 decimals is invalid. Inline error message; results show "—".
 - **Slider disabled while the amount is invalid** — the split has no effect without a valid amount.
 - **Formatting** — `Intl.NumberFormat` for fiat, 8 decimals for crypto.
+
+## UI States
+
+- **Normal** — Shows BTC/ETH amounts with "1 BTC = $X · Updated Y"
+- **Loading** — Skeleton shimmer on result cards, "Loading rates…", inputs stay enabled
+- **Refresh failed** — Shows cached amounts, "Couldn't refresh rates · Last updated X · Retry"
+- **Load failed** — Shows "—", red "Couldn't load USD rates · Retry" with `role="alert"`
+- **Invalid input** — Shows "—", validation error, slider disabled
 
 ## Accessibility
 
@@ -41,7 +49,6 @@
 ## Future improvements
 
 - `refetchInterval` for an always-live view
-- Skeleton loaders during initial fetch
 - Thousands separators on blur (input formatting)
 - Edit BTC/ETH amounts to calculate backwards
 - Localized input and output (browser locale)

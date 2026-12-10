@@ -21,6 +21,16 @@ const errorMessage = computed(() => {
 })
 
 const currencySymbol: Record<Currency, string> = { USD: '$', EUR: '€', GBP: '£' }
+
+const onInput = (e: Event) => {
+  const input = e.target as HTMLInputElement
+  const decimal = input.value.split('.')[1]
+  if (decimal && decimal.length > 2) {
+    input.value = amount.value
+    return
+  }
+  amount.value = input.value
+}
 </script>
 
 <template>
@@ -35,7 +45,8 @@ const currencySymbol: Record<Currency, string> = { USD: '$', EUR: '€', GBP: '�
         <span class="symbol" aria-hidden="true">{{ currencySymbol[currency] }}</span>
         <input
           id="amount"
-          v-model="amount"
+          :value="amount"
+          @input="onInput"
           inputmode="decimal"
           autocomplete="off"
           :aria-invalid="!result.ok"

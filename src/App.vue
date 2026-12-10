@@ -52,4 +52,13 @@ p {
   line-height: 1.5;
   color: #52565e;
 }
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 28px;
+  }
+  p {
+    font-size: 14px;
+  }
+}
 </style>

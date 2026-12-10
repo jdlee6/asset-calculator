@@ -6,9 +6,7 @@ import type { Currency } from '../constants'
 
 defineProps<{
   isPending: boolean
-  isFetching: boolean
   isError: boolean
-  errorMessage?: string
   updatedAt?: Date
   rates?: { BTC: number; ETH: number }
   currency: Currency
@@ -34,15 +32,19 @@ onUnmounted(() => clearInterval(interval))
   <p class="rates-status">
     <template v-if="isPending">Loading rates…</template>
     <template v-else-if="isError">
-      {{ errorMessage }} ·
-      <button type="button" @click="$emit('retry')">Retry</button>
+      <span v-if="rates" class="error-text">
+        Couldn't refresh rates · Last updated {{ formatRelativeTime(updatedAt!, now) }} · <button type="button" @click="$emit('retry')">Retry</button>
+      </span>
+      <span v-else role="alert" class="error-text error-critical">
+        Couldn't load {{ currency }} rates · <button type="button" @click="$emit('retry')">Retry</button>
+      </span>
     </template>
     <template v-else>
-      <template v-if="rates">
+      <span v-if="rates" class="rates">
         1 BTC = {{ formatFiat(1 / rates.BTC, currency) }} · 1 ETH =
-        {{ formatFiat(1 / rates.ETH, currency) }} ·
-      </template>
-      Updated {{ updatedAt ? formatRelativeTime(updatedAt, now) : 'just now' }}
+        {{ formatFiat(1 / rates.ETH, currency) }}
+      </span>
+      <span class="updated">Updated {{ updatedAt ? formatRelativeTime(updatedAt, now) : 'just now' }}</span>
     </template>
   </p>
 </template>
@@ -53,6 +55,19 @@ onUnmounted(() => clearInterval(interval))
   font-size: 13px;
   line-height: 1.5;
   color: #52565e;
+}
+
+.rates::after {
+  content: ' · ';
+}
+
+@media (max-width: 600px) {
+  .rates::after {
+    content: '';
+  }
+  .updated {
+    display: block;
+  }
 }
 
 button {
@@ -66,5 +81,13 @@ button {
 }
 button:hover {
   color: #2b2890;
+}
+
+.error-critical {
+  color: #b42318;
+}
+
+.error-critical button {
+  color: #b42318;
 }
 </style>

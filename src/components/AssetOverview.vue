@@ -19,9 +19,7 @@ const split = ref(initial.split)
 const {
   data: rates,
   isPending,
-  isFetching,
   isError,
-  error,
   dataUpdatedAt,
   refetch,
 } = useExchangeRates(currency)
@@ -57,7 +55,7 @@ watch([amount, currency, split], () => {
         <SplitSlider v-model="split" :disabled="!isValid" />
       </div>
 
-      <div class="results" aria-live="polite">
+      <div class="results" aria-live="polite" :aria-busy="isPending">
         <AllocationResult
           label="BTC to buy"
           :crypto-amount="allocation ? formatCrypto(allocation.btc) : '—'"
@@ -65,6 +63,7 @@ watch([amount, currency, split], () => {
             isValid ? `${formatFiat(btcFiatValue, currency)} of BTC` : 'Enter a valid amount'
           "
           variant="btc"
+          :loading="isPending"
         />
         <AllocationResult
           label="ETH to buy"
@@ -73,14 +72,13 @@ watch([amount, currency, split], () => {
             isValid ? `${formatFiat(ethFiatValue, currency)} of ETH` : 'Enter a valid amount'
           "
           variant="eth"
+          :loading="isPending"
         />
       </div>
     </section>
     <RatesStatus
       :is-pending="isPending"
-      :is-fetching="isFetching"
       :is-error="isError"
-      :error-message="error?.message"
       :updated-at="dataUpdatedAt ? new Date(dataUpdatedAt) : undefined"
       :rates="rates"
       :currency="currency"
