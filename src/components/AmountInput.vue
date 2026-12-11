@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { CURRENCIES, type Currency } from '../constants'
 import { parseAmount, type ParseResult } from '../helpers/parseAmount'
+import { sanitizeAmount } from '../helpers/sanitizeAmount'
 
 const amount = defineModel<string>('amount', { required: true })
 const currency = defineModel<Currency>('currency', { required: true })
@@ -24,12 +25,10 @@ const currencySymbol: Record<Currency, string> = { USD: '$', EUR: 'â‚¬', GBP: 'Â
 
 const onInput = (e: Event) => {
   const input = e.target as HTMLInputElement
-  const decimal = input.value.split('.')[1]
-  if (decimal && decimal.length > 2) {
-    input.value = amount.value
-    return
-  }
-  amount.value = input.value
+  const value = sanitizeAmount(input.value)
+
+  if (input.value !== value) input.value = value
+  amount.value = value
 }
 </script>
 

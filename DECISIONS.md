@@ -20,6 +20,7 @@
 - **No component library** — Native elements are accessible by default; five controls don't justify the weight.
 - **BTC/ETH are read-only `<output>` results** — with fiat value alongside.
 - **Skeleton + "Loading rates…" only when there are no rates yet** — Inputs stay usable while loading; disabling removes controls from tab order and gives no explanation. On refresh, existing rates stay visible with "last updated."
+- **Input sanitization** — Strip non-digits (allow only digits and `.`), limit to 2 decimal places. Prevents commas/letters from appearing in the field.
 - **Validation** — empty, non-numeric, negative, zero, above max, or more than 2 decimals is invalid. Inline error message; results show "—".
 - **Slider disabled while the amount is invalid** — the split has no effect without a valid amount.
 - **Formatting** — `Intl.NumberFormat` for fiat, 8 decimals for crypto.
@@ -50,5 +51,6 @@
 
 - `refetchInterval` for an always-live view
 - Thousands separators on blur (input formatting)
+- Debounce `saveState` localStorage writes on keystroke — reduces write frequency, though writes this small (~100 bytes) are cheap
 - Edit BTC/ETH amounts to calculate backwards
 - Localized input and output (browser locale)

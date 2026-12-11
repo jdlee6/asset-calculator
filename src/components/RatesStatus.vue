@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { formatRelativeTime } from '../helpers/format'
-import { formatFiat } from '../helpers/format'
+import { formatRelativeTime, formatFiat } from '../helpers/format'
 import type { Currency } from '../constants'
 
 defineProps<{
